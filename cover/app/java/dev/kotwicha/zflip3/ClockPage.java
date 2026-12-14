@@ -4,12 +4,14 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
+import android.content.res.ColorStateList;
 import android.graphics.Typeface;
 import android.os.BatteryManager;
 import android.text.format.DateFormat;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -39,6 +41,9 @@ public final class ClockPage extends FrameLayout {
     private static final int ANALOG_ROW_WIDTH = 425;
     private static final int ANALOG_SIZE = 204;
     private static final int ANALOG_COLUMN_PADDING = 28;
+    private static final int CHARGING_ICON_WIDTH = 7;
+    private static final int CHARGING_ICON_HEIGHT = 15;
+    private static final int CHARGING_ICON_MARGIN_END = 6;
     private static final int BATTERY_ICON_WIDTH = 12;
     private static final int BATTERY_ICON_HEIGHT = 21;
     private static final int BATTERY_ICON_MARGIN_END = 7;
@@ -62,6 +67,7 @@ public final class ClockPage extends FrameLayout {
     private TextView date;
     private TextView batteryText;
     private BatteryIcon batteryIcon;
+    private ImageView chargingIcon;
     private AnalogFace analog;
     private int paletteIndex;
     private int type = -1;
@@ -147,6 +153,12 @@ public final class ClockPage extends FrameLayout {
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER_VERTICAL);
         row.setAlpha(BATTERY_ALPHA);
+        chargingIcon = new ImageView(context);
+        chargingIcon.setImageResource(R.drawable.ic_battery_charging);
+        chargingIcon.setVisibility(GONE);
+        LinearLayout.LayoutParams chargingParams = new LinearLayout.LayoutParams(CHARGING_ICON_WIDTH, CHARGING_ICON_HEIGHT);
+        chargingParams.rightMargin = CHARGING_ICON_MARGIN_END;
+        row.addView(chargingIcon, chargingParams);
         batteryIcon = new BatteryIcon(context);
         LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(BATTERY_ICON_WIDTH, BATTERY_ICON_HEIGHT);
         iconParams.rightMargin = BATTERY_ICON_MARGIN_END;
@@ -293,6 +305,7 @@ public final class ClockPage extends FrameLayout {
         }
         date.setTextColor(color);
         batteryText.setTextColor(color);
+        chargingIcon.setImageTintList(ColorStateList.valueOf(color));
         batteryIcon.setColor((color & 0x00FFFFFF) | (BATTERY_TINT_ALPHA << 24));
     }
 
@@ -339,6 +352,7 @@ public final class ClockPage extends FrameLayout {
         int percent = level * 100 / scale;
         batteryText.setText(String.format(Locale.getDefault(), "%d%%", percent));
         boolean charging = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL;
-        batteryIcon.setBattery(percent / 100f, charging);
+        batteryIcon.setLevel(percent / 100f);
+        chargingIcon.setVisibility(charging ? VISIBLE : GONE);
     }
 }

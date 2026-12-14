@@ -26,6 +26,7 @@ AOD_ICONS = {
     "ic_no_item_alarm": "ic_no_item_alarm",
     "ic_no_item_schedule": "ic_no_item_schedule",
     "ic_add_button": "ic_add_button",
+    "ic_battery_charging": "battery_charging",
     "ic_minus": "ic_minus",
     "ic_security": "sub_ui_ic_security",
     "ic_music_pause": "ic_sub_ui_music_pause",
