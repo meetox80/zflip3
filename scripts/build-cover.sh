@@ -33,7 +33,7 @@ cp -r "$SRC/app/res/." "$OUT/stock/res/." "$OUT/res/"
   -o "$OUT/res.apk" \
   "$OUT/res.zip"
 
-find "$SRC/app/java" "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
+find "$SRC/app/java" "$SRC/plugin-api/java" "$OUT/gen" -name '*.java' > "$OUT/sources.txt"
 if ! javac -nowarn -Xlint:none -proc:none -source 17 -target 17 -cp "$SDK" -d "$OUT/classes" @"$OUT/sources.txt" > "$OUT/javac.log" 2>&1; then
   cat "$OUT/javac.log" >&2
   exit 1
@@ -49,4 +49,6 @@ build_overlay "$SRC/overlay" "$PKG/system/product/overlay/Flip3CoverPrivate.apk"
 static_arm64 "$SRC/native/coverkeys.c" "$PKG/coverkeys"
 
 make_zip "$PKG" "$DIST/flip3-cover.zip"
+build_plugin_api "$DIST/flip3-cover-plugin-api.jar"
 echo "$DIST/flip3-cover.zip"
+echo "$DIST/flip3-cover-plugin-api.jar"

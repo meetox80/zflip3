@@ -53,6 +53,20 @@ build_overlay() {
   rm -rf "$work"
 }
 
+build_plugin_api() {
+  local out=$1 work
+  work="$(mktemp -d)"
+  find "$ROOT/cover/plugin-api/java" -name '*.java' > "$work/sources.txt"
+  if ! javac -nowarn -Xlint:none -proc:none -parameters -source 17 -target 17 -cp "$SDK" -d "$work/classes" @"$work/sources.txt" > "$work/javac.log" 2>&1; then
+    cat "$work/javac.log" >&2
+    exit 1
+  fi
+  mkdir -p "$(dirname "$out")"
+  rm -f "$out"
+  jar --create --file "$out" -C "$work/classes" .
+  rm -rf "$work"
+}
+
 static_arm64() {
   zig cc -target aarch64-linux-musl -static -Os -s -Wall -Wextra -o "$2" "$1"
 }

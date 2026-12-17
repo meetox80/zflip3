@@ -9,10 +9,13 @@
 - Swipe right for widgets: music, next alarm, today's schedule and any app widget you add
 - Music has the album art colors and the squiggly progress bar, and you can seek
 - Pull down for the quick panel: Wi-Fi, sound mode, Bluetooth, airplane mode, flashlight and brightness
-- Long press to edit: add, remove and reorder widgets, pick a clock face and color
+- Long press to edit: remove and reorder widgets, pick a clock face and color
+- Add a widget from the last page: pick an app, then one of its widgets, shown the way it will look
 - Volume keys work while folded, swapped so up is still up, with a volume bar on the cover
-- Double tap or the power key wakes it, and it goes off after 15 seconds without a touch
+- Double tap, the power key or plugging in a charger wakes it, and it goes off after 15 seconds without a touch
 - While the phone is locked the schedule and app widgets are hidden, and notification text follows your lock screen privacy setting
+- Every Android user has their own cover with their own widgets and clock. Work profile notifications show up too, and so do work widgets if the profile's manager allows them
+- [Plugins](PLUGINS.md) can add pages, clock faces and tiles or change the whole look. Turn them on in the Flip3 Cover app on the main screen
 
 Notification access, calendar permission and widget binding are granted by the module, there's nothing to set up.
 
@@ -31,6 +34,7 @@ The daemon also does what Android can't on this panel:
 - Double tap to wake. Writing `aot_enable,1` to `/sys/class/sec/tsp2/cmd` makes the touch chip send `KEY_WAKEUP` while the panel is off. Android sees that key too and wakes the main screen, so the daemon puts it back to sleep.
 - Volume keys. Android swaps them on rotation, not on the hinge. `native/coverkeys.c` grabs the key devices while folded, sends volume through its own uinput device with up and down swapped, and tells the daemon about power and volume presses so it can show the volume bar.
 - Wi-Fi, Bluetooth, airplane mode and sleep, which the app asks for through a command file the daemon polls.
+- Switching users. The daemon follows the current user, sets the app up for them the first time and starts it on the cover.
 
 The panel is 512x260 and stock draws it at density 160. The GSI reports 480, so `CoverActivity` forces 160 or everything would be three times too big.
 

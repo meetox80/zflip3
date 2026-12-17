@@ -6,4 +6,13 @@
         <item name="android:windowLayoutInDisplayCutoutMode">always</item>
         <item name="android:windowDisablePreview">true</item>
     </style>
+    <style name="Settings" parent="@android:style/Theme.DeviceDefault.DayNight">
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:windowBackground">@color/settings_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">@bool/settings_light</item>
+        <item name="android:windowLightNavigationBar">@bool/settings_light</item>
+    </style>
 </resources>

@@ -16,7 +16,7 @@ A GSI doesn't know about the cover screen, so when you fold the phone Android mo
 
 | Folder | Magisk id | What it does | State |
 |---|---|---|---|
-| [cover](cover) | `flip3_cover` | Cover screen: clock, widgets, notifications, music, quick panel | Working |
+| [cover](cover) | `flip3_cover` | Cover screen: clock, widgets, notifications, music, quick panel, [plugins](cover/PLUGINS.md) | Working |
 | [sms](sms) | `flip3_smsready` | Fixes incoming SMS never reaching Android | Working |
 | [ims](ims) | `flip3_ims` | Port of Samsung's IMS service for VoLTE | Unfinished, don't use it for real calls |
 
@@ -51,6 +51,8 @@ The first build creates a signing key in `signing/`. Keep it: the cover module r
 Copyright &copy; 2026 kotwicha. Licensed under the [GNU General Public License v3.0](LICENSE).
 
 The fonts, images and binaries the build takes from Samsung's firmware belong to their owners and aren't covered by this license. Samsung, Galaxy and One UI are trademarks of Samsung Electronics. This project isn't affiliated with Samsung.
+
+The pictures in [kwsh](cover/plugins/kwsh) belong to [their artists](cover/plugins/kwsh/README.md#artists) and aren't covered by this license either. Its [fonts](cover/plugins/kwsh/README.md#fonts) are under the SIL Open Font License.
 
 <br>
 

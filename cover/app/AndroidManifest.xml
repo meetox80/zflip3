@@ -4,13 +4,18 @@
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" />
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
     <uses-permission android:name="android.permission.READ_CALENDAR" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.VIBRATE" />
     <application
         android:label="Flip3 Cover"
+        android:icon="@mipmap/ic_launcher"
         android:theme="@style/Cover"
         android:allowBackup="false"
         android:hardwareAccelerated="true">
         <activity
-            android:name=".CoverActivity"
+            android:name=".launcher.CoverActivity"
             android:exported="false"
             android:showWhenLocked="true"
             android:directBootAware="true"
@@ -18,11 +23,23 @@
             android:excludeFromRecents="true"
             android:resizeableActivity="true"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|density|keyboardHidden|uiMode|assetsPaths" />
+        <activity
+            android:name=".plugins.PluginsActivity"
+            android:exported="true"
+            android:label="Flip3 Cover"
+            android:process=":settings"
+            android:taskAffinity="dev.kotwicha.zflip3.settings"
+            android:theme="@style/Settings">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
         <service
-            android:name=".PreviewService"
+            android:name=".launcher.PreviewService"
             android:exported="false" />
         <service
-            android:name=".CoverNotificationListener"
+            android:name=".notifications.CoverNotificationListener"
             android:exported="true"
             android:label="Flip3 Cover"
             android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
